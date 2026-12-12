@@ -7,11 +7,11 @@
   <meta name="theme-color" content="#0f766e">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="이퀴비젼 리포트">
+  <meta name="apple-mobile-web-app-title" content="경마비전 리포트">
   <link rel="apple-touch-icon" href="/report-apple-touch-icon.png">
   <link rel="manifest" href="/manifest-reports.json">
   <link rel="icon" href="/favicon.ico">
-  <title>오늘 리포트 | EquiVision AI</title>
+  <title>경마 리포트 | 경마비전 AI</title>
   <style>
     :root { --bg: #0b1220; --card: #141d30; --line: #2b3a57; --text: #ffffff; --sub: #c3cde0; --primary: #0ea5e9; --primary-d: #0369a1; --ok: #34d399; --warn: #fbbf24; --bad: #fb7185; }
     * { box-sizing: border-box; }
@@ -19,23 +19,53 @@
     body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; font-size: 20px; line-height: 1.6; }
     .wrap { max-width: 720px; margin: 0 auto; padding: 16px 16px 48px; }
     header.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0 16px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
-    .brand { font-size: 1.15rem; font-weight: 800; }
+    .brand { font-size: 1.25rem; font-weight: 800; line-height: 1.3; }
     .brand em { font-style: normal; color: var(--primary); }
+    .brand small { display: block; font-size: .8rem; font-weight: 400; color: var(--sub); }
     h1 { font-size: 1.7rem; line-height: 1.35; margin: 8px 0 12px; }
     h2 { font-size: 1.35rem; margin: 0 0 8px; }
     p { margin: 0 0 12px; }
     .sub { color: var(--sub); }
-    .btn { display: block; width: 100%; min-height: 64px; padding: 14px 18px; border-radius: 14px; border: 2px solid var(--primary); background: var(--primary); color: #fff; font-size: 1.3rem; font-weight: 800; text-align: center; cursor: pointer; font-family: inherit; }
+    .btn { display: block; width: 100%; min-height: 64px; padding: 14px 18px; border-radius: 14px; border: 2px solid var(--primary); background: var(--primary); color: #fff; font-size: 1.3rem; font-weight: 800; text-align: center; cursor: pointer; font-family: inherit; text-decoration: none; }
     .btn:active { background: var(--primary-d); }
     .btn.line { background: transparent; }
     .btn.small { min-height: 52px; font-size: 1.1rem; width: auto; display: inline-block; padding: 8px 18px; }
     .btn[disabled] { opacity: .55; cursor: default; }
-    input[type=tel], input[type=text] { width: 100%; min-height: 64px; font-size: 1.6rem; padding: 10px 16px; border-radius: 14px; border: 2px solid var(--line); background: #0e1626; color: #fff; letter-spacing: 1px; font-family: inherit; }
+    .linkbtn { display: block; width: 100%; background: none; border: 0; color: #7dd3fc; font-size: 1.15rem; font-family: inherit; text-decoration: underline; padding: 14px 0; cursor: pointer; text-align: center; }
+    input[type=tel], input[type=text], input[type=password] { width: 100%; min-height: 64px; font-size: 1.6rem; padding: 10px 16px; border-radius: 14px; border: 2px solid var(--line); background: #0e1626; color: #fff; letter-spacing: 1px; font-family: inherit; }
+    input.pin { letter-spacing: 12px; font-size: 1.9rem; max-width: 260px; }
     input:focus { outline: 3px solid var(--primary); border-color: var(--primary); }
     label { display: block; font-weight: 800; margin: 18px 0 8px; font-size: 1.15rem; }
+    .chk { display: flex; gap: 12px; align-items: flex-start; font-weight: 400; margin: 10px 0; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); cursor: pointer; font-size: 1.08rem; line-height: 1.6; }
+    .chk input { width: 28px; height: 28px; flex-shrink: 0; margin-top: 2px; accent-color: var(--primary); }
+    .chk.all { font-weight: 800; border-color: var(--primary); }
+    .chk.strong { background: rgba(251, 191, 36, .1); border-color: var(--warn); }
+    .chk .req { color: var(--bad); font-weight: 800; margin-right: 4px; }
+    .chk .small { display: block; color: var(--sub); font-size: .88rem; margin-top: 4px; }
+    .chk a { color: #7dd3fc; }
+    .chk.mini { border: 0; background: none; padding: 4px 0; font-size: 1rem; }
+    .chk.mini input { width: 22px; height: 22px; }
     .msg { margin: 14px 0; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); }
     .msg.err { border-color: var(--bad); color: #ffe4e8; }
     .msg.ok { border-color: var(--ok); }
+    .msg.big { font-size: 1.2rem; line-height: 1.7; }
+    .price { margin: 12px 0 16px; padding: 16px; border: 3px solid var(--primary); border-radius: 16px; text-align: center; font-size: 1.35rem; font-weight: 800; line-height: 1.5; }
+    .policy-box { background: rgba(251, 191, 36, .08); border: 2px solid var(--warn); border-radius: 14px; padding: 14px 16px; margin: 0 0 16px; }
+    .policy-box h3 { font-size: 1.2rem; margin: 4px 0 8px; }
+    .policy-box h3:not(:first-child) { margin-top: 14px; }
+    .policy-box ul { margin: 0; padding-left: 1.3rem; font-size: 1.05rem; line-height: 1.75; }
+    .policy-box li { margin-bottom: 6px; }
+    .freebox { border: 2px solid var(--ok); border-radius: 14px; padding: 14px 16px; margin: 0 0 12px; }
+    .freebox ul { margin: 6px 0 0; padding-left: 1.3rem; }
+    .bank { background: var(--card); border: 2px solid var(--ok); border-radius: 16px; padding: 16px; margin: 0 0 14px; }
+    .bank .row { padding: 10px 0; border-bottom: 1px solid var(--line); }
+    .bank .row:last-of-type { border-bottom: 0; }
+    .bank .k { display: block; color: var(--sub); font-size: 1rem; }
+    .bank .v { display: block; font-size: 1.4rem; font-weight: 800; word-break: keep-all; overflow-wrap: anywhere; }
+    .bank .v.money { color: var(--ok); font-size: 1.7rem; }
+    .bank .copy { margin-top: 8px; }
+    details.receipt { margin: 12px 0; }
+    details.receipt summary { font-size: 1.05rem; color: var(--sub); cursor: pointer; padding: 8px 0; }
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin: 0 0 16px; }
     .card.morning { border-color: var(--warn); }
     .card .head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
@@ -60,9 +90,10 @@
     .dates button { min-height: 48px; padding: 6px 16px; border-radius: 999px; border: 2px solid var(--line); background: transparent; color: #fff; font-size: 1.05rem; font-weight: 700; font-family: inherit; cursor: pointer; }
     .dates button.on { background: var(--primary); border-color: var(--primary); }
     details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px 16px; margin: 18px 0; }
+    details.receipt { background: none; border: 0; padding: 0; }
     summary { font-weight: 800; font-size: 1.15rem; padding: 12px 0; cursor: pointer; }
     details ol { margin: 0 0 12px; padding-left: 24px; }
-    .notice { font-size: .9rem; color: var(--sub); margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); line-height: 1.7; }
+    .notice { font-size: .95rem; color: var(--sub); margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); line-height: 1.7; }
     .status { font-size: .95rem; color: var(--sub); text-align: center; margin: 12px 0; }
     [hidden] { display: none !important; }
     /* 리포트 보기 화면 */
@@ -84,7 +115,7 @@
     html:not(.tg-on) [data-tg] { display: none !important; }
   </style>
   <script>
-    /* ★ 텔레그램 안내 표시 스위치 (2026-11-05 대표 결정으로 꺼 둠). 되살리려면 true */
+    /* ★ 텔레그램 안내 표시 스위치 (2026-11-05 대표 결정으로 꺼 둠). 되살리려면 true — 켜면 '비밀번호를 잊었어요'에 텔레그램 인증번호 방법도 보임 */
     var EQ_TELEGRAM_ENABLED = false;
     if (EQ_TELEGRAM_ENABLED) document.documentElement.classList.add('tg-on');
   </script>
@@ -92,64 +123,182 @@
 <body>
 <div class="wrap" style="padding-bottom:84px">
   <header class="top">
-    <div class="brand">EquiVision <em>AI</em></div>
+    <div class="brand">경마비전 <em>AI</em><small>운영: 이퀴비젼에이아이(주)</small></div>
     <button class="btn line small" id="btnLogout" hidden style="white-space:nowrap">로그아웃</button>
   </header>
 
-  <!-- 1) 처음 들어오셨을 때 -->
+  <!-- 1) 들어오기 · 무료 시작 · 입금 신청 (모두 이 한 화면에서) -->
   <section id="viewLogin" hidden>
-    <h1>오늘 리포트</h1>
     <div class="msg err" id="loginErr" hidden></div>
-    <div id="stepPhone">
-      <div class="msg" style="font-size:1.25rem;line-height:1.7">
-        신청 때 쓰신 <b>휴대폰 번호</b>를 넣어 주세요.
+
+    <!-- 1-1) 휴대폰 번호 + 비밀번호 -->
+    <div id="stepMain">
+      <h1>경마 리포트 보기</h1>
+      <div class="msg big">
+        <b>휴대폰 번호</b>와 <b>비밀번호 숫자 4자리</b>를 넣어 주세요.<br>
+        처음 오신 분은 앞으로 쓰실 숫자 4자리를 정해서 넣으시면 됩니다.
       </div>
       <label for="inPhone">휴대폰 번호</label>
       <input id="inPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678" maxlength="13">
-      <p class="sub" style="margin-top:8px;font-size:1.05rem;line-height:1.7">가입하실 때 연결해 둔 알림 앱으로 6자리 확인 코드를 보내 드립니다. 코드는 5분간만 유효하며 본인 확인에만 쓰입니다.</p>
-      <button class="btn" id="btnSend" style="margin:12px 0">확인 코드 받기</button>
+      <label for="inPin">비밀번호 (숫자 4자리)</label>
+      <input id="inPin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" placeholder="••••" maxlength="4">
+      <label class="chk mini"><input type="checkbox" id="showPin"> 비밀번호 숫자 보이기</label>
+      <button class="btn" id="btnGo" style="margin:14px 0 4px">리포트 보기</button>
+      <button class="linkbtn" id="lnkForgot" type="button">비밀번호를 잊었어요</button>
     </div>
-    <div id="stepCode" hidden>
-      <div class="msg ok" id="sentMsg"></div>
-      <label for="inCode">알림 앱에서 받은 6자리 코드를 입력해 주세요</label>
-      <input id="inCode" type="tel" inputmode="numeric" autocomplete="one-time-code" placeholder="123456" maxlength="6">
-      <p class="sub" style="margin-top:8px;font-size:1.05rem;line-height:1.7">다른 사람에게 알려 주지 마세요. 회사는 코드를 묻지 않습니다.</p>
-      <button class="btn" id="btnVerify" style="margin:16px 0 0">확인</button>
-      <button class="btn line" id="btnBack" style="margin:12px 0">번호를 다시 쓸게요</button>
-    </div>
-    <details id="orderBox">
-      <summary>다른 방법 (코드가 안 올 때 · 주문번호로 들어가기)</summary>
-    <div id="stepOrder">
-      <p class="sub" style="margin-top:8px">신청 때 쓰신 휴대폰 번호와 받으신 주문번호를 넣어 주세요.</p>
-      <label for="inPhoneO">휴대폰 번호</label>
-      <input id="inPhoneO" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678" maxlength="13">
-      <label for="inOrder" style="margin-top:12px;display:block">주문번호 (EV로 시작)</label>
-      <input id="inOrder" type="text" autocomplete="off" autocapitalize="characters" placeholder="EVB1234567890ABCDEF" maxlength="64">
-      <p class="sub" style="margin-top:8px">신청이 끝났을 때 화면에 나온 주문번호입니다. 숫자·영문 그대로 쓰시면 됩니다.</p>
-      <button class="btn" id="btnOrderLogin" style="margin:12px 0">경마 리포트 보기</button>
-      <button class="btn line" id="btnRetry" hidden style="margin:0 0 12px">입금 확인됐는지 다시 보기</button>
-      <a class="btn line" id="btnFreeNew" hidden href="/store.html#freeSection" style="margin:0 0 12px;text-align:center;text-decoration:none">처음부터 다시 하기 (30일 무료 신청)</a>
-    </div>
-    </details>
-    <p class="sub">아직 신청 전이시면 <a href="/store.html#checkout" style="color:#7dd3fc">여기서 신청</a>하실 수 있습니다.</p>
-    <p class="sub">확인 코드 발송에 쓰는 정보는 <a href="/#privacy" style="color:#7dd3fc">개인정보처리방침</a>에서 볼 수 있습니다.</p>
 
-    <details>
+    <!-- 1-2) 처음 오신 분: 30일 무료 시작 -->
+    <div id="stepNew" hidden>
+      <h1>처음 오셨네요</h1>
+      <div class="freebox">
+        <b style="font-size:1.25rem">30일 동안 무료로 보실 수 있습니다</b>
+        <ul>
+          <li>결제 없음 · 자동 결제 없음</li>
+          <li>처음 오신 분, 1인 1회, 만 19세 이상</li>
+          <li>30일이 지나면 저절로 끝납니다. 계속 보시려면 그때 이 화면에서 월 15,000원(VAT 포함) 입금 신청을 하시면 됩니다.</li>
+        </ul>
+      </div>
+      <div id="newPin2Wrap">
+        <label for="inPin2">비밀번호 숫자 4자리를 한 번 더 넣어 주세요</label>
+        <input id="inPin2" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" placeholder="••••" maxlength="4">
+      </div>
+      <label class="chk"><input type="checkbox" id="ckAge"><span><span class="req">[필수]</span>만 19세 이상입니다.</span></label>
+      <label class="chk"><input type="checkbox" id="ckAgree"><span><span class="req">[필수]</span><a href="/terms.html" target="_blank" rel="noopener">이용약관</a>과 <a href="/privacy.html" target="_blank" rel="noopener">개인정보 수집·이용</a>에 동의합니다. 리포트는 참고용 분석 정보이며 결과·수익을 보장하지 않습니다.
+        <span class="small">받는 정보: 휴대폰 번호(원문은 저장하지 않고 1인 1회 확인과 로그인에만 사용), 비밀번호(되돌릴 수 없는 값으로만 보관). 이름은 받지 않습니다. 여러 번 신청하거나 다른 사람 번호를 쓰면 이용이 제한될 수 있습니다.</span></span></label>
+      <button class="btn" id="btnFree" style="margin:14px 0 8px">30일 무료로 시작</button>
+      <button class="linkbtn" id="btnBackNew" type="button">처음 화면으로</button>
+    </div>
+
+    <!-- 1-3) 처음 한 번 본인 확인 / 비밀번호 다시 정하기 -->
+    <div id="stepVerify" hidden>
+      <h1 id="verifyTitle">처음 한 번만 확인해 주세요</h1>
+      <div class="msg big" id="verifyMsg"></div>
+      <label for="vPhone">휴대폰 번호</label>
+      <input id="vPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678" maxlength="13">
+      <div id="vOrderWrap">
+        <label for="vOrder">주문번호 (EV로 시작)</label>
+        <input id="vOrder" type="text" autocomplete="off" autocapitalize="characters" placeholder="EVB1234567890ABCDEF" maxlength="64">
+        <p class="sub" style="margin-top:8px">신청이 끝났을 때 화면에 나온 <b>EV로 시작하는 글자</b>입니다. 숫자·영문 그대로 쓰시면 됩니다.</p>
+      </div>
+      <div data-tg>
+        <button class="linkbtn" id="btnOtp" type="button">주문번호 대신 텔레그램 안내방으로 인증번호 받기</button>
+        <div id="vCodeWrap" hidden>
+          <div class="msg ok" id="otpMsg"></div>
+          <label for="vCode">텔레그램으로 받은 6자리 인증번호</label>
+          <input id="vCode" type="tel" inputmode="numeric" autocomplete="one-time-code" placeholder="123456" maxlength="6">
+        </div>
+      </div>
+      <label for="vPin">새 비밀번호 (숫자 4자리)</label>
+      <input id="vPin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" placeholder="••••" maxlength="4">
+      <label for="vPin2">새 비밀번호 한 번 더</label>
+      <input id="vPin2" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" placeholder="••••" maxlength="4">
+      <p class="sub" style="margin-top:8px">0000, 1111, 1234 처럼 남이 맞히기 쉬운 숫자는 쓸 수 없습니다.</p>
+      <button class="btn" id="btnVerify" style="margin:14px 0 8px">확인하고 비밀번호 정하기</button>
+      <p class="sub">주문번호를 모르시면 equivisionai@gmail.com 으로 신청하신 이름과 휴대폰 번호 뒤 4자리를 알려 주세요.</p>
+      <button class="linkbtn" id="btnBackVerify" type="button">처음 화면으로</button>
+    </div>
+
+    <!-- 1-4) 입금 신청 (기간이 끝난 분 · 계속 이용하실 분) -->
+    <div id="stepBuy" hidden>
+      <h1 id="buyTitle">이용 기간이 끝났습니다</h1>
+      <p id="buyLead" class="msg big">계속 보시려면 아래에서 입금 신청을 해 주세요. 계좌와 입금자명이 이 화면에 바로 나옵니다.</p>
+      <div class="price">월 15,000원(VAT 포함) · 30일 이용권<br>자동 갱신 없음</div>
+
+      <!-- 이용권·환불 안내 (구매 페이지 store.html 의 정책 문구 그대로) -->
+      <div class="policy-box">
+        <h3>📋 이용권 안내</h3>
+        <ul>
+          <li><strong>이용 기간</strong>: 결제일로부터 <strong>30일</strong> (1개월 이용권)</li>
+          <li><strong>가격</strong>: <strong>15,000원</strong> (부가세 포함)</li>
+          <li><strong>자동으로 다시 결제되지 않습니다.</strong> 계속 이용하시려면 기간이 끝나기 전에 다시 신청해 주세요.</li>
+          <li><strong>기간이 끝나기 전에 다시 입금하시면 남은 기간은 합쳐지지 않습니다.</strong> 입금 확인일부터 새 30일이 시작되니, 기간이 끝난 뒤에 신청하시길 권합니다.</li>
+        </ul>
+        <h3>💸 환불 안내</h3>
+        <ul>
+          <li>결제 후 <strong>7일 안</strong>에는 환불을 신청할 수 있습니다. 이미 이용한 날수만큼은 빼고 환불해 드립니다. (이용하신 적이 없으면 전액 환불)</li>
+          <li>(2026년 11월 6일부터 시작하는 무료 이용 안내) 무료 이용 기간이 남아 있을 때 입금하시면 남은 무료 기간은 그대로 유지되고, 무료가 끝난 다음 날부터 유료 30일이 이어집니다. 이 경우 7일은 유료 이용이 시작된 날부터 세며, 유료 이용이 시작되기 전에는 언제든 전액 환불됩니다.</li>
+          <li><strong>7일이 지나면</strong> 중간에 그만두셔도 환불되지 않습니다. 남은 기간 동안은 계속 이용하실 수 있습니다.</li>
+          <li>회사 잘못으로 리포트를 받지 못한 경우에는 소비자분쟁해결기준에 따라 보상해 드립니다.</li>
+          <li>경마가 취소되어 보내지 못한 리포트는 환불하거나 기간을 늘려 드리지 않습니다.</li>
+        </ul>
+      </div>
+
+      <div id="buyAuth" hidden>
+        <label for="bPhone">휴대폰 번호</label>
+        <input id="bPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678" maxlength="13">
+        <label for="bPin" id="bPinLabel">비밀번호 (숫자 4자리)</label>
+        <input id="bPin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" placeholder="••••" maxlength="4">
+      </div>
+      <div id="buyPin2Wrap" hidden>
+        <label for="bPin2">비밀번호 숫자 4자리를 한 번 더 넣어 주세요</label>
+        <input id="bPin2" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" placeholder="••••" maxlength="4">
+      </div>
+      <label for="bName">입금하실 분 이름</label>
+      <input id="bName" type="text" autocomplete="name" placeholder="홍길동" maxlength="30">
+      <p class="sub" style="margin-top:8px">입금하실 때 쓰시는 이름과 같게 적어 주세요.</p>
+      <details class="receipt">
+        <summary>현금영수증이 필요하세요? (필요한 분만 눌러 보세요)</summary>
+        <label for="bReceipt">현금영수증 번호</label>
+        <input id="bReceipt" type="tel" inputmode="numeric" autocomplete="off" placeholder="휴대폰 번호 또는 사업자등록번호" maxlength="13">
+        <p class="sub" style="margin-top:8px">발급이 끝나면 이 번호는 지웁니다.</p>
+      </details>
+
+      <label class="chk all"><input type="checkbox" id="bAll"><span>아래 5가지에 모두 동의합니다</span></label>
+      <label class="chk strong"><input type="checkbox" class="bAgree"><span><span class="req">[필수]</span><strong>위 이용 기간과 환불 안내를 읽고 확인했습니다.</strong></span></label>
+      <label class="chk"><input type="checkbox" class="bAgree"><span><span class="req">[필수]</span>디지털콘텐츠라서 <strong>리포트 제공이 시작되면 이미 제공된 부분은 청약철회가 제한</strong>됩니다(7일 안에 환불하면 이용한 날수만큼 뺍니다). 월 요금은 <strong>경주 수와 관계없는 정액</strong>이며, 경주 취소·순연 등으로 발송되지 않은 리포트는 <strong>환불·기간 연장 대상이 아님</strong>을 확인했습니다.</span></label>
+      <label class="chk"><input type="checkbox" class="bAgree"><span><span class="req">[필수]</span>본인은 <strong>만 19세 이상</strong>이며, 리포트는 참고용 분석 정보로 <strong>특정 결과나 수익을 보장하지 않음</strong>을 확인했습니다.</span></label>
+      <label class="chk"><input type="checkbox" class="bAgree"><span><span class="req">[필수]</span>개인정보 수집·이용에 동의합니다.
+        <span class="small">수집 항목: 이름, 휴대폰 번호, 텔레그램 계정 식별번호(채널 참여 버튼 이용 시), 현금영수증 번호(입력 시), 유입 경로(링크 이름표, 해당 링크로 들어온 경우) · 목적: 구독 서비스 제공, 입금 확인, 채널 초대, 환불 처리, 현금영수증 발급, 가입 경로별 집계·제휴 정산 · 보유 기간: 구독 종료 후 5년(전자상거래법상 계약·결제 기록 보존 의무). 현금영수증 번호는 발급이 끝나면 바로 삭제하며, 입금하지 않은 신청은 입금 기한 후 90일 안에 삭제합니다. 동의를 거부할 수 있으나 거부 시 서비스를 이용할 수 없습니다. 로그인 비밀번호는 되돌릴 수 없는 값으로만 보관합니다.</span></span></label>
+      <label class="chk"><input type="checkbox" class="bAgree"><span><span class="req">[필수]</span><a href="/store.html#refund-full" target="_blank" rel="noopener">환불 정책 전문</a>과 <a href="/terms.html" target="_blank" rel="noopener">이용약관</a>·<a href="/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>을 확인했습니다.</span></label>
+
+      <button class="btn" id="btnBank" style="margin:14px 0 6px">입금 신청</button>
+      <p class="sub">누르면 <b>입금할 계좌와 입금자명</b>이 이 화면에 바로 나옵니다. 자동결제는 없습니다.</p>
+      <button class="linkbtn" id="btnBackBuy" type="button">처음 화면으로</button>
+    </div>
+
+    <!-- 1-5) 입금 기다리는 중 (확인되면 저절로 열림) -->
+    <div id="stepPending" hidden>
+      <h1>입금을 기다리고 있습니다</h1>
+      <div id="pendBank"></div>
+      <div class="msg ok big">입금이 확인되면 <b>이 화면이 저절로 열립니다.</b> (확인은 운영자가 직접 하므로 시간이 걸릴 수 있습니다)</div>
+      <div class="status" id="pendStatus"></div>
+      <button class="btn" id="btnPendCheck" style="margin:10px 0">입금 확인됐는지 다시 보기</button>
+      <p class="sub">입금 기한이 지나면 신청이 닫힙니다. 이미 보내셨다면 equivisionai@gmail.com 으로 입금하신 날짜와 주문번호를 알려 주세요.</p>
+      <button class="linkbtn" id="btnBackPend" type="button">처음 화면으로</button>
+    </div>
+
+    <details id="helpBox">
       <summary>안 열릴 때</summary>
       <ol>
-        <li>입금이 확인되기 전에는 「입금 확인 중」이라고 나옵니다. 확인은 운영자가 직접 하므로 시간이 걸릴 수 있습니다. 확인되면 같은 방법으로 다시 들어오시면 열립니다.</li>
-        <li>휴대폰 번호는 <b>신청 때 쓰신 번호</b>, 주문번호는 신청이 끝났을 때 화면에 나온 <b>EV로 시작하는 글자</b>입니다. 5번 틀리면 15분 동안 막히니 천천히 확인해 주세요.</li>
-        <li>이용 기간이 끝났거나 환불하셨다면 볼 수 없습니다.</li>
+        <li>휴대폰 번호는 <b>신청 때 쓰신 번호</b>입니다. 비밀번호를 5번 틀리면 15분 동안 막히니 천천히 넣어 주세요.</li>
+        <li>비밀번호를 잊으셨으면 <b>[비밀번호를 잊었어요]</b>를 누르고 주문번호(EV로 시작)로 다시 정하시면 됩니다.</li>
+        <li>입금이 확인되기 전에는 「입금을 기다리고 있습니다」라고 나옵니다. 확인되면 저절로 열립니다.</li>
+        <li>이용 기간이 끝났거나 환불하셨다면 볼 수 없습니다. 같은 화면에서 다시 신청하실 수 있습니다.</li>
         <li>주문번호를 잊으셨다면 equivisionai@gmail.com 로 신청하신 이름과 휴대폰 번호 뒤 4자리를 알려 주세요.</li>
       </ol>
     </details>
+    <p class="sub">휴대폰 번호·비밀번호를 어떻게 쓰는지는 <a href="/privacy.html" style="color:#7dd3fc">개인정보처리방침</a>에서 볼 수 있습니다.</p>
   </section>
 
   <!-- 2) 오늘 리포트 목록 -->
   <section id="viewList" hidden>
     <h1 id="listTitle">오늘 리포트</h1>
     <p class="sub" id="whoAmI"></p>
+    <div class="msg ok" id="flash" hidden></div>
     <div class="msg ok" id="renewNote" hidden></div>
+    <div id="renewBank" hidden></div>
+    <div class="msg" id="pinCard" hidden>
+      <h2>🔑 비밀번호 4자리를 정해 두세요</h2>
+      <p>다음부터는 <b>휴대폰 번호와 비밀번호 4자리</b>만으로 들어오실 수 있습니다.</p>
+      <label for="sPhone">신청 때 쓰신 휴대폰 번호</label>
+      <input id="sPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678" maxlength="13">
+      <label for="sPin">비밀번호 (숫자 4자리)</label>
+      <input id="sPin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" placeholder="••••" maxlength="4">
+      <label for="sPin2">한 번 더</label>
+      <input id="sPin2" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="new-password" placeholder="••••" maxlength="4">
+      <div class="msg err" id="pinErr" hidden></div>
+      <button class="btn line" id="btnSetPin" style="margin-top:14px">비밀번호 정하기</button>
+    </div>
     <div class="pushbox" id="pushBox" hidden>
       <p class="pushtxt" id="pushTxt"></p>
       <button class="btn" id="btnPush" hidden>🔔 새 리포트 알림 받기</button>
@@ -159,6 +308,7 @@
     <div id="cards"></div>
     <div class="status" id="status">새 리포트가 올라오면 이 화면이 저절로 바뀝니다.</div>
     <button class="btn line" id="btnRefresh">지금 새로 확인하기</button>
+    <p class="sub" id="myOrder" style="margin-top:16px;font-size:1rem" hidden></p>
 
     <div class="addhome" id="addHome">
       <h2>📱 바탕화면에 아이콘 만들기</h2>
@@ -191,7 +341,8 @@
   <p class="notice">
     참고용 분석 정보이며 결과·수익을 보장하지 않습니다. 마권 구매를 권유하거나 대행·알선하지 않습니다.
     만 19세 이상 · 마권 구매대행·알선 안 함<br>
-    리포트에는 보시는 분의 이름이 표시되어 있습니다. 다른 사람에게 보내거나 인터넷에 올리지 마세요.
+    리포트에는 보시는 분의 이름이 표시되어 있습니다. 다른 사람에게 보내거나 인터넷에 올리지 마세요.<br>
+    경마비전 AI · 운영: 이퀴비젼에이아이(주) · 문의 equivisionai@gmail.com
   </p>
 </div>
 
@@ -207,7 +358,7 @@
   <div id="pages"><div id="viewMsg">리포트를 불러오는 중입니다…</div></div>
 </div>
 
-<div id="legalBar" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0b1220;border-top:1px solid #2b3a57;color:#c3cde0;font-size:.85rem;line-height:1.4;text-align:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom))">참고용 분석 정보 · 결과·수익 비보장 · 만 19세 이상 · 마권 구매대행·알선 안 함</div>
+<div id="legalBar" style="position:fixed;left:0;right:0;bottom:0;z-index:40;background:#0b1220;border-top:1px solid #2b3a57;color:#c3cde0;font-size:.85rem;line-height:1.4;text-align:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom))">참고용 분석 정보 · 결과·수익 비보장 · 만 19세 이상 · 마권 구매대행·알선 안 함</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>if (window.pdfjsLib) { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; }</script>
 <script>
@@ -217,14 +368,19 @@
   var TRACK = { seoul: '서울', busan: '부산경남', jeju: '제주', yeongcheon: '영천', all: '전체' };
   var POLL_MS = 20000;
   var token = null, me = null, curDate = null, items = [], knownKeys = null, pollTimer = null, zoom = 1, curKey = null, renderToken = 0;
+  // 한 화면 회원(2026-12-12): 방금 넣은 번호·비밀번호는 이 화면이 열려 있는 동안 메모리에만 둠(기기에 저장하지 않음)
+  var curPhone = '', curPin = '', buyMode = 'expired', verifyMode = 'first', pendTimer = null;
+  var PHONE_RE = /^01[016789][0-9]{7,8}$/, PIN_RE = /^[0-9]{4}$/, PIN_WEAK = /^(\d)\1{3}$|^1234$|^4321$/;
 
   function $(id) { return document.getElementById(id); }
   function store(k, v) { try { if (v === null) localStorage.removeItem(k); else if (v === undefined) return localStorage.getItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } return null; }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; }
-  function show(id) { ['viewLogin', 'viewList'].forEach(function (v) { $(v).hidden = (v !== id); }); $('btnLogout').hidden = (id !== 'viewList'); $('legalBar').hidden = (id !== 'viewList'); }
+  function show(id) { ['viewLogin', 'viewList'].forEach(function (v) { $(v).hidden = (v !== id); }); $('btnLogout').hidden = (id !== 'viewList'); }
   function hhmm(ms) { var d = new Date(ms); return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   function koDay(ms) { var d = new Date(ms - 1000); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; }   // 종료일 0시 직전 = 마지막 이용일
   function koDate(s) { var p = s.split('-'); var d = new Date(+p[0], +p[1] - 1, +p[2]); return (+p[1]) + '월 ' + (+p[2]) + '일 (' + '일월화수목금토'.charAt(d.getDay()) + ')'; }
+  function won(n) { return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원'; }
+  function digits(s) { return String(s || '').replace(/[^0-9]/g, ''); }
 
   function devId() {
     var d = store('eq_dev');
@@ -243,69 +399,306 @@
       .then(function (r) { return r; });
   }
   function readJson(r) { return r.json().catch(function () { return {}; }); }
-
-  /* ---------- 로그인 ---------- */
-  function loginError(t) { var e = $('loginErr'); e.textContent = t || ''; e.hidden = !t; }
-  function goLogin(msg, keep) {      // keep=true: 입금 확인 중처럼 로그인 정보를 지우지 않고 기다릴 때
-    stopPoll(); me = null; if (!keep) { token = null; store('eq_token', null); }
-    show('viewLogin'); $('stepPhone').hidden = false; $('stepCode').hidden = true; loginError(msg || '');
-    $('btnRetry').hidden = !keep; $('btnFreeNew').hidden = !keep;
-    $('orderBox').open = !!keep;      // 입금 확인 중이면 '다른 방법' 안의 다시 보기 버튼이 보이게 펼침
-    var o = store('eq_order'); if (o && !$('inOrder').value) $('inOrder').value = o;
+  function post(path, body) {
+    return api(path, { method: 'POST', body: body }).then(function (r) { return readJson(r).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); });
   }
-  function loginMsg(j, dflt) { return j && (j.code === 'PENDING' || j.code === 'DEVICE_LIMIT') ? j.message : dflt; }
+  function busy(b, on, label) { b.disabled = on; if (on) { b.dataset.label = b.textContent; b.textContent = '확인하는 중입니다…'; } else b.textContent = label || b.dataset.label || b.textContent; }
+
+  /* 소개 링크(?ref=코드): 구매 페이지와 같은 방식(처음 들어온 링크 기준 30일, 이 기기에만 저장) */
+  var refCode = '';
+  (function () {
+    var cur = null; try { cur = JSON.parse(store('eq_ref') || 'null'); } catch (e) {}
+    var now = Date.now();
+    if (cur && cur.ref && now - cur.at < 30 * 86400000) refCode = cur.ref;
+    var q = ''; try { q = (new URLSearchParams(location.search).get('ref') || '').trim().toLowerCase(); } catch (e) {}
+    if (!refCode && /^[a-z0-9_\-가-힣]{1,30}$/.test(q)) { refCode = q; store('eq_ref', JSON.stringify({ ref: q, at: now })); }
+  })();
+
+  /* ---------- 한 화면: 단계 바꾸기 ---------- */
+  var STEPS = ['stepMain', 'stepNew', 'stepVerify', 'stepBuy', 'stepPending'];
+  function step(id) {
+    show('viewLogin');
+    STEPS.forEach(function (s) { $(s).hidden = (s !== id); });
+    $('helpBox').hidden = (id !== 'stepMain');
+    if (id !== 'stepPending') stopPend();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function loginError(t) { var e = $('loginErr'); e.textContent = t || ''; e.hidden = !t; if (t) try { e.scrollIntoView({ block: 'center' }); } catch (x) {} }
+  // 처음 화면(번호 + 비밀번호)으로. keep=true 면 입금 기다리는 화면
+  function goLogin(msg, keep) {
+    stopPoll(); me = null;
+    if (keep) { showPending(null, msg); return; }
+    token = null; store('eq_token', null);
+    goMain(msg);
+  }
+  function goMain(msg) {
+    curPin = ''; $('inPin').value = '';
+    step('stepMain'); loginError(msg || '');
+  }
+  function loginMsg(j, dflt) {
+    if (j && j.code === 'DEVICE_LIMIT') return '이 로그인은 이미 다른 휴대폰·컴퓨터 2대에서 열려 있어 더 열 수 없습니다. 휴대폰 번호와 비밀번호를 다시 넣어 새로 들어와 주세요.';
+    return j && j.code === 'PENDING' ? j.message : dflt;
+  }
   function isPending(j) { return !!j && j.code === 'PENDING'; }
-  $('btnOrderLogin').onclick = function () {
-    var phone = $('inPhoneO').value.replace(/[^0-9]/g, ''), oid = $('inOrder').value.trim().toUpperCase();
+  $('showPin').onchange = function () { ['inPin', 'inPin2'].forEach(function (i) { $(i).type = $('showPin').checked ? 'tel' : 'password'; }); };
+
+  // 서버 응답(state)에 따라 같은 화면 안에서 다음 단계로
+  function onState(j) {
+    if (j.state === 'active') {
+      token = j.token || token; me = j.me || me; if (token) store('eq_token', token);
+      if (j.orderId) store('eq_order', j.orderId);
+      if (j.token) store('eq_bank', j.pending ? JSON.stringify(j.pending) : null);   // 새로 로그인했을 때만 입금 안내를 최신으로 맞춤
+      enterList(null);
+      return;
+    }
+    if (j.state === 'pending') {
+      token = j.token; store('eq_token', token); if (j.orderId) store('eq_order', j.orderId);
+      store('eq_bank', JSON.stringify(j.bank)); showPending(j.bank);
+      return;
+    }
+    if (j.state === 'expired') {
+      if (j.freeAvailable) { openNew(false); return; }
+      if (j.bankAvailable) { openBuy('expired'); return; }
+      goMain('지금은 신청을 받지 않습니다. 잠시 뒤에 다시 와 주세요.');
+      return;
+    }
+    if (j.state === 'new') {
+      if (j.freeAvailable) { openNew(true); return; }
+      if (j.bankAvailable) { openBuy('new'); return; }
+      goMain('지금은 신청을 받지 않습니다. 잠시 뒤에 다시 와 주세요.');
+      return;
+    }
+    if (j.state === 'verify') { openVerify('first', j.message); return; }
+    goMain('잠시 뒤 다시 해 주세요.');
+  }
+  // 오류 코드에 따라 알맞은 화면으로
+  function onError(x, here) {
+    var j = x.j || {};
+    if (j.code === 'NEED_VERIFY') { openVerify('first', j.message); return; }
+    if (j.code === 'WRONG_PIN' || j.code === 'LOCKED' || j.code === 'LOCKED_DAY') { if (here !== 'stepMain') goMain(j.message); else loginError(j.message); return; }
+    loginError(j.message || '확인하지 못했습니다. 잠시 뒤에 다시 해 주세요.');
+  }
+  function netErr() { loginError('인터넷 연결을 확인해 주세요.'); }
+
+  /* 1-1) 번호 + 비밀번호 */
+  $('btnGo').onclick = function () {
+    var phone = digits($('inPhone').value), pin = digits($('inPin').value);
     loginError('');
-    if (!/^01[016789][0-9]{7,8}$/.test(phone)) { loginError('휴대폰 번호를 다시 확인해 주세요. (예: 01012345678)'); return; }
-    if (!/^[A-Z0-9_-]{6,64}$/.test(oid)) { loginError('주문번호를 다시 확인해 주세요. (EV로 시작하는 글자)'); return; }
-    var b = $('btnOrderLogin'); b.disabled = true; b.textContent = '확인하는 중입니다…';
-    api('/member/login/order', { method: 'POST', body: { phone: phone, orderId: oid } })
-      .then(function (r) { return readJson(r).then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (x) {
-        b.disabled = false; b.textContent = '경마 리포트 보기';
-        if (!x.ok) { loginError(x.j.message || '확인하지 못했습니다. 잠시 뒤에 다시 해 주세요.'); return; }
-        token = x.j.token; me = x.j.me; store('eq_token', token); store('eq_order', oid);
-        $('inPhoneO').value = '';
-        enterList(null);
-      }, function () { b.disabled = false; b.textContent = '경마 리포트 보기'; loginError('인터넷 연결을 확인해 주세요.'); });
+    if (!PHONE_RE.test(phone)) { loginError('휴대폰 번호를 다시 확인해 주세요. (예: 01012345678)'); return; }
+    if (!PIN_RE.test(pin)) { loginError('비밀번호는 숫자 4자리입니다.'); return; }
+    curPhone = phone; curPin = pin;
+    var b = $('btnGo'); busy(b, true);
+    post('/member/easy/login', { phone: phone, pin: pin }).then(function (x) {
+      busy(b, false);
+      if (!x.ok) { onError(x, 'stepMain'); return; }
+      onState(x.j);
+    }, function () { busy(b, false); netErr(); });
   };
-  $('inOrder').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('btnOrderLogin').click(); });
-  $('inPhoneO').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('inOrder').focus(); });
-  $('btnRetry').onclick = function () { start(); };
-  $('btnSend').onclick = function () {
-    var phone = $('inPhone').value.replace(/[^0-9]/g, '');
+  $('inPhone').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('inPin').focus(); });
+  $('inPin').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('btnGo').click(); });
+  $('lnkForgot').onclick = function () { curPhone = digits($('inPhone').value); openVerify('forgot'); };
+
+  /* 1-2) 처음: 30일 무료 */
+  function openNew(needConfirm) {
+    step('stepNew'); loginError('');
+    $('newPin2Wrap').hidden = !needConfirm; $('inPin2').value = '';
+    $('newPin2Wrap').dataset.need = needConfirm ? '1' : '';
+    if (needConfirm) $('inPin2').focus();
+  }
+  $('btnFree').onclick = function () {
     loginError('');
-    if (!/^01[016789][0-9]{7,8}$/.test(phone)) { loginError('휴대폰 번호를 다시 확인해 주세요. (예: 01012345678)'); return; }
-    var b = $('btnSend'); b.disabled = true; b.textContent = '보내는 중입니다…';
-    api('/member/otp/request', { method: 'POST', body: { phone: phone } })
-      .then(function (r) { return readJson(r).then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (x) {
-        b.disabled = false; b.textContent = '확인 코드 받기';
-        if (!x.ok) { loginError(x.j.message || '잠시 뒤에 다시 해 주세요.'); return; }
-        $('sentMsg').textContent = x.j.message || '가입하실 때 연결해 둔 알림 앱으로 6자리 확인 코드를 보내 드렸습니다. 코드는 5분간만 유효합니다.';
-        $('stepPhone').hidden = true; $('stepCode').hidden = false; $('inCode').value = ''; $('inCode').focus();
-      }, function () { b.disabled = false; b.textContent = '확인 코드 받기'; loginError('인터넷 연결을 확인해 주세요.'); });
+    if ($('newPin2Wrap').dataset.need) {
+      if (digits($('inPin2').value) !== curPin) { loginError('두 번 넣으신 비밀번호가 다릅니다. 같은 숫자 4자리를 넣어 주세요.'); return; }
+      if (PIN_WEAK.test(curPin)) { goMain('0000, 1111, 1234 처럼 남이 맞히기 쉬운 숫자는 쓸 수 없습니다. 다른 숫자 4자리를 정해 넣어 주세요.'); return; }
+    }
+    if (!$('ckAge').checked || !$('ckAgree').checked) { loginError('[필수] 두 칸에 모두 체크해 주세요.'); return; }
+    var b = $('btnFree'); busy(b, true);
+    post('/member/easy/free', { phone: curPhone, pin: curPin, age19: true, agreed: true, ref: refCode }).then(function (x) {
+      busy(b, false);
+      if (!x.ok) {
+        if (x.j.code === 'FREE_USED' || x.j.code === 'FREE_OFF') { openBuy(curPinSaved() ? 'expired' : 'new'); loginError(x.j.message); return; }
+        onError(x, 'stepNew'); return;
+      }
+      flashNext = '30일 무료 이용이 시작되었습니다. 자동으로 결제되지 않습니다.' + (x.j.expiresAt ? ' (이용 종료일 ' + koDay(x.j.expiresAt) + ')' : '');
+      onState(x.j);
+    }, function () { busy(b, false); netErr(); });
   };
-  $('btnBack').onclick = function () { loginError(''); $('stepPhone').hidden = false; $('stepCode').hidden = true; };
+  function curPinSaved() { return !$('newPin2Wrap').dataset.need; }   // 비밀번호를 이미 정해 둔 분(확인 칸 없이 들어온 분)
+  $('btnBackNew').onclick = function () { goMain(''); };
+
+  /* 1-3) 처음 한 번 확인 / 비밀번호 다시 정하기 */
+  function openVerify(mode, msg) {
+    verifyMode = mode; step('stepVerify'); loginError('');
+    $('verifyTitle').textContent = mode === 'forgot' ? '비밀번호 다시 정하기' : '처음 한 번만 확인해 주세요';
+    $('verifyMsg').textContent = mode === 'forgot'
+      ? '신청 때 쓰신 휴대폰 번호와 주문번호(EV로 시작)로 본인 확인을 한 뒤 새 비밀번호를 정합니다.'
+      : (msg || '예전에 신청하신 기록이 있습니다. 처음 한 번만 주문번호(EV로 시작)로 본인 확인을 하고 비밀번호를 정해 주세요.');
+    $('vPhone').value = curPhone || '';
+    var o = store('eq_order'); $('vOrder').value = (o && !$('vOrder').value) ? o : $('vOrder').value;
+    $('vPin').value = (mode === 'first' && curPin) ? curPin : ''; $('vPin2').value = '';
+    $('vCodeWrap').hidden = true; $('vCode').value = ''; $('vOrderWrap').hidden = false;
+  }
+  $('btnOtp').onclick = function () {
+    var phone = digits($('vPhone').value);
+    loginError('');
+    if (!PHONE_RE.test(phone)) { loginError('휴대폰 번호를 먼저 넣어 주세요. (예: 01012345678)'); return; }
+    var b = $('btnOtp'); b.disabled = true;
+    post('/member/otp/request', { phone: phone }).then(function (x) {
+      b.disabled = false;
+      if (!x.ok) { loginError(x.j.message || '잠시 뒤에 다시 해 주세요.'); return; }
+      $('otpMsg').textContent = x.j.message || '텔레그램 안내방을 확인해 주세요.';
+      $('vCodeWrap').hidden = false; $('vOrderWrap').hidden = true; $('vCode').focus();
+    }, function () { b.disabled = false; netErr(); });
+  };
   $('btnVerify').onclick = function () {
-    var phone = $('inPhone').value.replace(/[^0-9]/g, ''), code = $('inCode').value.replace(/[^0-9]/g, '');
+    var phone = digits($('vPhone').value), oid = $('vOrder').value.trim().toUpperCase(), code = digits($('vCode').value);
+    var pin = digits($('vPin').value), pin2 = digits($('vPin2').value);
+    var useCode = !$('vCodeWrap').hidden;
     loginError('');
-    if (code.length !== 6) { loginError('받은 6자리 코드를 써 주세요.'); return; }
-    var b = $('btnVerify'); b.disabled = true;
-    api('/member/otp/verify', { method: 'POST', body: { phone: phone, code: code } })
-      .then(function (r) { return readJson(r).then(function (j) { return { ok: r.ok, j: j }; }); })
-      .then(function (x) {
-        b.disabled = false;
-        if (!x.ok) { loginError(x.j.message || '확인하지 못했습니다. 다시 해 주세요.'); return; }
-        token = x.j.token; me = x.j.me; store('eq_token', token);
-        $('inPhone').value = ''; $('inCode').value = '';
-        enterList(null);
-      }, function () { b.disabled = false; loginError('인터넷 연결을 확인해 주세요.'); });
+    if (!PHONE_RE.test(phone)) { loginError('휴대폰 번호를 다시 확인해 주세요. (예: 01012345678)'); return; }
+    if (useCode ? code.length !== 6 : !/^[A-Z0-9_-]{6,64}$/.test(oid)) { loginError(useCode ? '받으신 6자리 인증번호를 넣어 주세요.' : '주문번호를 다시 확인해 주세요. (EV로 시작하는 글자)'); return; }
+    if (!PIN_RE.test(pin)) { loginError('새 비밀번호는 숫자 4자리입니다.'); return; }
+    if (pin !== pin2) { loginError('두 번 넣으신 비밀번호가 다릅니다. 같은 숫자 4자리를 넣어 주세요.'); return; }
+    if (PIN_WEAK.test(pin)) { loginError('0000, 1111, 1234 처럼 남이 맞히기 쉬운 숫자는 쓸 수 없습니다. 다른 숫자 4자리를 정해 주세요.'); return; }
+    var b = $('btnVerify'); busy(b, true);
+    var body = { phone: phone, pin: pin }; if (useCode) body.code = code; else body.orderId = oid;
+    var saveTok = token; token = null;      // 주문번호 확인은 로그인 토큰 없이 보냄
+    post('/member/easy/setpin', body).then(function (x) {
+      busy(b, false); token = saveTok;
+      if (!x.ok) { loginError(x.j.message || '확인하지 못했습니다. 다시 해 주세요.'); return; }
+      curPhone = phone; curPin = pin; if (!useCode) store('eq_order', oid);
+      flashNext = '비밀번호를 정했습니다. 다음부터는 휴대폰 번호와 비밀번호 4자리로 들어오시면 됩니다.';
+      onState(x.j);
+    }, function () { busy(b, false); token = saveTok; netErr(); });
   };
-  $('inCode').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('btnVerify').click(); });
-  $('inPhone').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('btnSend').click(); });
+  $('btnBackVerify').onclick = function () { goMain(''); };
+
+  /* 1-4) 입금 신청: mode = 'expired'(기간 끝남) | 'new'(처음, 무료가 꺼져 있을 때) | 'renew'(이용 중 계속 이용하기) */
+  function openBuy(mode) {
+    buyMode = mode; step('stepBuy'); loginError('');
+    $('buyTitle').textContent = mode === 'expired' ? '이용 기간이 끝났습니다' : mode === 'new' ? '이용권 신청' : '계속 이용하기';
+    $('buyLead').textContent = mode === 'renew'
+      ? '기간이 끝나기 전에 미리 신청하실 수 있습니다. 계좌와 입금자명이 이 화면에 바로 나옵니다.'
+      : '계속 보시려면 아래에서 입금 신청을 해 주세요. 계좌와 입금자명이 이 화면에 바로 나옵니다.';
+    var needAuth = !(curPhone && curPin);
+    $('buyAuth').hidden = !needAuth;
+    if (needAuth && me && me.last4) $('bPhone').placeholder = '010○○○○' + me.last4;
+    $('buyPin2Wrap').hidden = (mode !== 'new'); $('bPin2').value = '';
+    $('btnBackBuy').textContent = mode === 'renew' ? '← 리포트 목록으로' : '처음 화면으로';
+  }
+  $('bAll').onchange = function () { Array.prototype.forEach.call(document.querySelectorAll('.bAgree'), function (c) { c.checked = $('bAll').checked; }); };
+  Array.prototype.forEach.call(document.querySelectorAll('.bAgree'), function (c) { c.onchange = function () { $('bAll').checked = Array.prototype.every.call(document.querySelectorAll('.bAgree'), function (x) { return x.checked; }); }; });
+  $('btnBank').onclick = function () {
+    loginError('');
+    var phone = curPhone, pin = curPin;
+    if (!$('buyAuth').hidden) { phone = digits($('bPhone').value); pin = digits($('bPin').value); }
+    var name = $('bName').value.trim(), receipt = digits($('bReceipt').value);
+    if (!PHONE_RE.test(phone)) { loginError('휴대폰 번호를 다시 확인해 주세요. (예: 01012345678)'); return; }
+    if (!PIN_RE.test(pin)) { loginError('비밀번호는 숫자 4자리입니다.'); return; }
+    if (buyMode === 'new') {
+      if (digits($('bPin2').value) !== pin) { loginError('두 번 넣으신 비밀번호가 다릅니다. 같은 숫자 4자리를 넣어 주세요.'); return; }
+      if (PIN_WEAK.test(pin)) { goMain('0000, 1111, 1234 처럼 남이 맞히기 쉬운 숫자는 쓸 수 없습니다. 다른 숫자 4자리를 정해 넣어 주세요.'); return; }
+    }
+    if (name.length < 2) { loginError('입금하실 분 이름을 적어 주세요. (입금하실 때 쓰시는 이름과 같게)'); return; }
+    if (receipt && !/^(01[016789][0-9]{7,8}|[0-9]{10})$/.test(receipt)) { loginError('현금영수증 번호는 휴대폰 번호 또는 사업자등록번호(숫자 10자리)로 적어 주세요.'); return; }
+    if (!Array.prototype.every.call(document.querySelectorAll('.bAgree'), function (c) { return c.checked; })) { loginError('[필수] 5칸에 모두 체크해 주세요. 특히 맨 위 [이용 기간과 환불 안내] 확인이 필요합니다.'); return; }
+    var b = $('btnBank'); busy(b, true);
+    post('/member/easy/bank', { phone: phone, pin: pin, name: name, cashReceipt: receipt, ref: refCode, agreed: true }).then(function (x) {
+      busy(b, false);
+      if (!x.ok) { onError(x, 'stepBuy'); return; }
+      curPhone = phone; curPin = pin;
+      var bank = x.j.bank; if (bank) bank.name = bank.name || name;
+      if (x.j.renew) {        // 이용 중: 지금 화면은 그대로 열어 두고 계좌 안내만 목록 위에 보여 줌
+        store('eq_bank', JSON.stringify(bank)); show('viewList'); renderRenewBank(bank); startPoll();
+        try { $('renewBank').scrollIntoView({ block: 'start' }); } catch (e) {}
+        return;
+      }
+      onState(x.j);
+    }, function () { busy(b, false); netErr(); });
+  };
+  $('btnBackBuy').onclick = function () { if (buyMode === 'renew' && token) { show('viewList'); startPoll(); } else goMain(''); };
+
+  /* 1-5) 입금 안내(계좌·입금자명) + 확인되면 저절로 열기 */
+  function copyBtn(text) {
+    var b = el('button', 'btn line small copy', '복사하기'); b.type = 'button';
+    b.onclick = function () {
+      function done() { b.textContent = '복사되었습니다 ✓'; setTimeout(function () { b.textContent = '복사하기'; }, 2000); }
+      function fallback() { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (e) {} document.body.removeChild(t); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
+    };
+    return b;
+  }
+  function bankBox(d) {
+    var box = el('div', 'bank');
+    function row(k, v, cls, copy) { var r = el('div', 'row'); r.appendChild(el('span', 'k', k)); r.appendChild(el('span', 'v' + (cls ? ' ' + cls : ''), v)); if (copy) r.appendChild(copyBtn(copy)); box.appendChild(r); }
+    row('보내실 금액', won(d.amount), 'money');
+    row('받는 계좌', d.bankText, '', String(d.bankText || '').replace(/\s*\(.*$/, '').replace(/^\S+\s+/, ''));
+    row('보내는 분 이름', d.name ? d.name + ' (신청하신 이름 그대로)' : '신청하신 이름 그대로');
+    row('통장 표시(입금자명)', d.depositor, '', d.depositor);
+    if (d.expiresAt) row('입금 기한', koDay(d.expiresAt + 1000) + '까지');
+    box.appendChild(el('p', 'sub', '은행 앱이나 토스·카카오페이의 계좌 송금으로 보내시면 됩니다. 통장 표시(입금자명) 칸이 있으면 ' + d.depositor + ' 라고 적어 주세요. (없으면 안 적으셔도 됩니다)'));
+    if (d.orderId) box.appendChild(el('p', 'sub', '💡 주문번호: ' + d.orderId + ' — 비밀번호를 잊으셨을 때 필요합니다. 이 화면을 캡처해 두시면 편합니다.'));
+    return box;
+  }
+  function savedBank() { try { var b = JSON.parse(store('eq_bank') || 'null'); return b && b.orderId && b.expiresAt > Date.now() ? b : null; } catch (e) { return null; } }
+  function showPending(bank, msg) {
+    bank = bank || savedBank();
+    step('stepPending'); loginError('');
+    var p = $('pendBank'); p.textContent = '';
+    if (bank && bank.depositor) p.appendChild(bankBox(bank));
+    else p.appendChild(el('div', 'msg big', msg || '입금 확인 중입니다. 계좌를 다시 보시려면 [처음 화면으로]를 누르고 휴대폰 번호와 비밀번호를 넣어 주세요.'));
+    startPend();
+  }
+  function renderRenewBank(bank) {
+    var r = $('renewBank'); r.textContent = '';
+    if (!bank || !bank.depositor) { r.hidden = true; return; }
+    r.appendChild(el('h2', '', '🏦 입금 안내 (다음 30일 이용권)'));
+    r.appendChild(bankBox(bank));
+    r.appendChild(el('p', 'sub', '입금이 확인된 날부터 새 30일이 시작됩니다. 지금 이용 기간은 그대로 보실 수 있습니다.'));
+    r.hidden = false;
+  }
+  function checkPending(manual) {
+    if (!token) { goMain(''); return; }
+    if (manual) $('pendStatus').textContent = '확인하는 중입니다…';
+    api('/member/me').then(function (r) { return readJson(r).then(function (j) { return { ok: r.ok, j: j }; }); }).then(function (x) {
+      if (x.ok) { me = x.j.me; store('eq_bank', null); flashNext = '입금이 확인되었습니다. 감사합니다! 이용 종료일은 위에 나옵니다. 자동으로 다시 결제되지 않습니다.'; enterList(null); return; }
+      if (isPending(x.j)) { $('pendStatus').textContent = '아직 입금 확인 전입니다. (마지막 확인 ' + hhmm(Date.now()) + ' · 20초마다 저절로 다시 확인합니다)'; return; }
+      store('eq_bank', null);
+      goLogin('입금 신청이 닫혔거나 이용할 수 없는 상태입니다. 휴대폰 번호와 비밀번호를 넣어 다시 확인해 주세요.');
+    }, function () { $('pendStatus').textContent = '인터넷이 잠깐 끊겼습니다. 연결되면 다시 확인합니다.'; });
+  }
+  function startPend() { stopPend(); checkPending(false); pendTimer = setInterval(function () { if (!document.hidden) checkPending(false); }, POLL_MS); }
+  function stopPend() { if (pendTimer) { clearInterval(pendTimer); pendTimer = null; } }
+  $('btnPendCheck').onclick = function () { checkPending(true); };
+  $('btnBackPend').onclick = function () { stopPend(); token = null; store('eq_token', null); goMain(''); };
+
+  /* 목록 화면: 비밀번호 아직 없는 기존 회원에게 정하기 안내 · 주문번호 표시 */
+  var flashNext = '';
+  function easyMeCheck() {
+    api('/member/easy/me').then(readJson).then(function (j) {
+      if (!j || !j.ok) return;
+      if (j.orderId) { store('eq_order', j.orderId); var m = $('myOrder'); m.textContent = '주문번호: ' + j.orderId + ' (비밀번호를 잊으셨을 때 필요합니다)'; m.hidden = false; }
+      $('pinCard').hidden = !!j.hasPin;
+    }).catch(function () {});
+  }
+  $('btnSetPin').onclick = function () {
+    var phone = digits($('sPhone').value), pin = digits($('sPin').value), e = $('pinErr');
+    function err(t) { e.textContent = t; e.hidden = !t; }
+    err('');
+    if (!PHONE_RE.test(phone)) { err('휴대폰 번호를 다시 확인해 주세요. (예: 01012345678)'); return; }
+    if (!PIN_RE.test(pin)) { err('비밀번호는 숫자 4자리입니다.'); return; }
+    if (pin !== digits($('sPin2').value)) { err('두 번 넣으신 비밀번호가 다릅니다.'); return; }
+    if (PIN_WEAK.test(pin)) { err('0000, 1111, 1234 처럼 남이 맞히기 쉬운 숫자는 쓸 수 없습니다.'); return; }
+    var b = $('btnSetPin'); busy(b, true);
+    post('/member/easy/setpin', { phone: phone, pin: pin }).then(function (x) {
+      busy(b, false);
+      if (!x.ok) { err(x.j.message || '정하지 못했습니다. 잠시 뒤 다시 해 주세요.'); return; }
+      curPhone = phone; curPin = pin;
+      $('pinCard').hidden = true; $('sPin').value = ''; $('sPin2').value = '';
+      var f = $('flash'); f.textContent = '비밀번호를 정했습니다. 다음부터는 휴대폰 번호와 비밀번호 4자리로 들어오시면 됩니다.'; f.hidden = false;
+    }, function () { busy(b, false); err('인터넷 연결을 확인해 주세요.'); });
+  };
+
   /* ---------- 새 리포트 알림 (본인이 버튼을 눌러 허용할 때만, 미리 켜지 않음) ---------- */
   var pushKey = null, pushChecked = false;
   function pushSupported() { return ('serviceWorker' in navigator) && ('PushManager' in window) && ('Notification' in window); }
@@ -359,7 +752,9 @@
 
   /* ---------- 목록 ---------- */
   function enterList(date) {
-    show('viewList'); curDate = date; knownKeys = null;
+    stopPend(); show('viewList'); curDate = date; knownKeys = null;
+    var f = $('flash'); f.textContent = flashNext; f.hidden = !flashNext; flashNext = '';
+    renderRenewBank(savedBank()); easyMeCheck();
     loadList(true); startPoll();
   }
   function startPoll() { stopPoll(); pollTimer = setInterval(function () { if (!document.hidden && $('viewer').hidden) loadList(false); }, POLL_MS); }
@@ -374,7 +769,7 @@
     api('/member/reports' + (curDate ? '?date=' + encodeURIComponent(curDate) : ''))
       .then(function (r) { return readJson(r).then(function (j) { return { status: r.status, ok: r.ok, j: j }; }); })
       .then(function (x) {
-        if (x.status === 401) { if (isPending(x.j)) { goLogin(x.j.message, true); return; } goLogin(loginMsg(x.j, '다시 들어와 주세요. (이용 기간이 끝났거나 로그인 기간이 지났습니다) 휴대폰 번호와 주문번호를 넣어 주세요.')); return; }
+        if (x.status === 401) { if (isPending(x.j)) { goLogin(x.j.message, true); return; } goLogin(loginMsg(x.j, '다시 들어와 주세요. (이용 기간이 끝났거나 로그인 기간이 지났습니다) 휴대폰 번호와 비밀번호를 넣어 주세요. 기간이 끝났으면 같은 화면에서 다시 신청하실 수 있습니다.')); return; }
         if (!x.ok) { st.textContent = x.j.message || '잠시 뒤 다시 확인해 주세요.'; return; }
         me = x.j.me || me; curDate = x.j.date; items = x.j.items || [];
         render(x.j);
@@ -387,7 +782,7 @@
     $('listTitle').textContent = (isToday ? '오늘 ' : '') + koDate(data.date) + ' 리포트';
     (function () { var n = $('renewNote'); n.hidden = true; n.textContent = '';
       if (me && me.validUntil) { var left = Math.ceil((me.validUntil - Date.now()) / 86400000);
-        if (left <= 7 && left >= 0) { n.appendChild(el('p', '', '이용 종료까지 ' + (left === 0 ? '오늘이 마지막입니다.' : left + '일 남았습니다.') + ' 계속 보시려면 입금 신청을 해 주세요. (30일 15,000원, VAT 포함, 자동 결제 없음)')); var a = el('a', 'btn', '계속 이용하기 (입금 신청)'); a.href = '/store.html#checkout'; a.style.textAlign = 'center'; a.style.textDecoration = 'none'; n.appendChild(a); n.hidden = false; } } })();
+        if (left <= 7 && left >= 0) { n.appendChild(el('p', '', '이용 종료까지 ' + (left === 0 ? '오늘이 마지막입니다.' : left + '일 남았습니다.') + ' 계속 보시려면 입금 신청을 해 주세요. (30일 15,000원, VAT 포함, 자동 결제 없음)')); var a = el('button', 'btn', '계속 이용하기 (입금 신청)'); a.onclick = function () { stopPoll(); openBuy('renew'); }; n.appendChild(a); n.hidden = false; } } })();
     $('whoAmI').textContent = me ? me.name + ' 님, 안녕하세요.' + (me.validUntil ? ' (이용 종료일 ' + koDay(me.validUntil) + ')' : '') : '';
     // 날짜 고르기
     var dEl = $('dates'); dEl.textContent = '';
@@ -532,7 +927,7 @@
   $('btnZoomOut').onclick = function () { if (zoom > 1) { zoom = Math.max(1, zoom - 0.5); renderPages(); } };
 
   function drawWatermark(ctx, w, h) {
-    var text = (me ? me.name + ' ' + me.last4 : '회원') + ' · EquiVision AI 회원용';
+    var text = (me ? me.name + ' ' + me.last4 : '회원') + ' · 경마비전 AI 회원용';
     var size = Math.max(18, Math.round(w / 22));
     ctx.save();
     ctx.globalAlpha = 0.06; ctx.fillStyle = '#7f1d1d'; ctx.font = 'bold ' + size + 'px sans-serif'; ctx.textBaseline = 'middle';
@@ -578,6 +973,7 @@
     chain.then(function () { if (my === renderToken) box.scrollTop = oldScroll; });
   }
 
+
   /* ---------- 시작 ---------- */
   function start() {
     var hm = /^#t=([a-f0-9]{64})$/.exec(location.hash || '');
@@ -588,14 +984,13 @@
       api('/member/me').then(function (r) { return readJson(r).then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (x) {
           if (x.ok) { me = x.j.me; enterList(null); }
-          else if (isPending(x.j)) { goLogin(x.j.message, true); }
-          else { goLogin(loginMsg(x.j, hm ? '이 로그인으로는 열 수 없습니다. 이용 기간이 끝났거나 예전에 받은 주소입니다. 휴대폰 번호와 주문번호를 넣어 주세요.' : '')); }
-        }, function () { goLogin('', true); });
-    } else { goLogin(''); }
+          else if (isPending(x.j)) { showPending(null, x.j.message); }
+          else { token = null; store('eq_token', null); goMain(loginMsg(x.j, hm ? '이 링크로는 열 수 없습니다. 이용 기간이 끝났거나 예전에 받은 주소입니다. 휴대폰 번호와 비밀번호를 넣어 주세요.' : '')); }
+        }, function () { goMain('인터넷 연결을 확인해 주세요. 연결되면 이 화면을 새로 고쳐 주세요.'); });
+    } else { goMain(''); }
   }
   start();
 })();
-document.getElementById('btnFreeNew').addEventListener('click', function () { try { localStorage.removeItem('eq_token'); localStorage.removeItem('eq_order'); } catch (e) {} });
 </script>
 <script>
 if ('serviceWorker' in navigator) { window.addEventListener('load', function () { try { navigator.serviceWorker.register('/sw.js'); } catch (e) {} }); }
