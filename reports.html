@@ -1,6 +1,21 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow"><title>리포트 | EquiVision AI</title>
-<script>location.replace('/reports/' + (location.hash || ''));</script>
-<meta http-equiv="refresh" content="3;url=/reports/"></head>
-<body style="background:#0b1220;color:#fff;font:20px sans-serif;padding:24px"><p>리포트 화면으로 이동합니다… 자동으로 안 넘어가면 <a href="/reports/" style="color:#7dd3fc">여기를 누르세요</a>.</p></body></html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://equivisionai.kr/">
+  <title>경마비전 AI로 이동합니다</title>
+  <!-- 2026-12-12: 예전 리포트 주소(reports.html)는 첫 화면(https://equivisionai.kr/)으로 합쳤습니다.
+       로그인 링크(#t=…)를 그대로 붙여 첫 화면으로 보냅니다. -->
+  <script>
+    (function () { var u = '/' + (location.search || '') + (location.hash || ''); try { location.replace(u); } catch (e) { location.href = u; } })();
+  </script>
+  <meta http-equiv="refresh" content="2;url=/">
+</head>
+<body style="margin:0;background:#0b1220;color:#fff;font:20px/1.6 sans-serif;padding:24px">
+  <p>경마비전 AI 첫 화면으로 이동합니다…</p>
+  <p>자동으로 넘어가지 않으면 <a id="go" href="/" style="color:#7dd3fc;font-weight:800">여기를 누르세요</a>.</p>
+  <script>document.getElementById('go').href = '/' + (location.search || '') + (location.hash || '');</script>
+</body>
+</html>

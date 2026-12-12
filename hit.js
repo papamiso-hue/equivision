@@ -12,7 +12,7 @@
   }
   var today = new Date().toISOString().slice(0, 10), mark = 'eq_v_' + p, seen = false;
   try { seen = localStorage.getItem(mark) === today; if (!seen) localStorage.setItem(mark, today); } catch (e) { /* 저장이 막힌 브라우저는 매번 셈 */ }
-  if (!seen) { send('v:' + p); if (p === 'store' && /[?&]ref=/.test(location.search)) send('v:store:ref'); }
+  if (!seen) { send('v:' + p); if ((p === 'store' || p === 'index') && /[?&]ref=/.test(location.search)) send('v:store:ref'); }   // 2026-12-12: 구매 페이지가 첫 화면(index)으로 합쳐져 파트너 링크 방문은 첫 화면에서 셈
   // 눌러 본 곳 (텔레그램 버튼 횟수는 더 이상 세지 않음)
   var BTN = { btnFree: 'c:free', btnPay: 'c:bank', btnSend: 'c:login' };   // 무료 신청 / 입금 신청 / 리포트 화면 인증번호 받기
   document.addEventListener('click', function (e) {
