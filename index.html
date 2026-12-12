@@ -16,14 +16,15 @@
   <meta property="og:title" content="경마비전 AI | 경주마 컨디션 분석 리포트">
   <meta property="og:description" content="예시장 영상 AI 비전과 데이터 분석으로 정리한 경주마 컨디션 리포트 · 월 15,000원(VAT 포함) · 30일 이용권 · 자동 갱신 없음 (참고용 정보)">
   <meta property="og:url" content="https://equivisionai.kr/">
-  <meta property="og:image" content="https://equivisionai.kr/og-image-2.png">
+  <meta property="og:image" content="https://equivisionai.kr/og-horse-1200x630.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="경마비전 AI 경주마 컨디션 분석 리포트">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="경마비전 AI | 경주마 컨디션 분석 리포트">
   <meta name="twitter:description" content="예시장 영상 AI 비전과 데이터 분석으로 정리한 경주마 컨디션 리포트 · 월 15,000원(VAT 포함) · 30일 이용권 · 자동 갱신 없음 (참고용 정보)">
-  <meta name="twitter:image" content="https://equivisionai.kr/og-image-2.png">
+  <meta name="twitter:image" content="https://equivisionai.kr/og-horse-1200x630.jpg">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="경마비전 AI">
@@ -190,6 +191,55 @@
     .modal-body h4 { font-size: 1.15rem; margin: 16px 0 6px; }
     .modal-body ol, .modal-body ul { padding-left: 1.3rem; margin: 0 0 8px; }
     .modal-foot { padding: 12px 16px 16px; }
+    /* ===== 2026-12-12 말 사진 첫 띠(hero) + 로그인 칸을 사진 위로 살짝 겹치기 ===== */
+    .hero { position: relative; overflow: hidden; background: #0b1220; isolation: isolate; }
+    .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 40%; z-index: -2; }
+    /* 사진 위 어두운 막: 흰 글씨가 잘 읽히도록(글씨가 있는 왼쪽·아래는 진하게, 말이 있는 오른쪽은 옅게) */
+    .hero::after { content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(90deg, rgba(11,18,32,.92) 0%, rgba(11,18,32,.80) 40%, rgba(11,18,32,.30) 66%, rgba(11,18,32,.08) 100%),
+                  linear-gradient(180deg, rgba(11,18,32,.30) 0%, rgba(11,18,32,0) 30%, rgba(11,18,32,.15) 72%, #0b1220 100%); }
+    .hero-in { max-width: 720px; margin: 0 auto; padding: 10px 14px 50px; }
+    .hero header.top { border-bottom: 0; margin-bottom: 8px; padding: 4px 0 0; align-items: flex-start; }
+    .hero .brand { font-size: 1.7rem; letter-spacing: -.5px; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+    .hero .brand em { color: #7dd3fc; }
+    .hero .brand small { font-size: .82rem; color: #e2e8f0; margin-top: 2px; letter-spacing: 0; }
+    .hero .tagline { max-width: 11.5em; margin: 0; font-size: 1rem; line-height: 1.45; font-weight: 700; color: #f1f5f9; text-shadow: 0 1px 6px rgba(0,0,0,.8); word-break: keep-all; }
+    .hero .tagline::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 2px; background: #38bdf8; margin: 0 0 8px; }
+    .hero #btnLogout { background: rgba(11,18,32,.6); }
+    .wrap.after-hero { position: relative; z-index: 2; padding: 0 10px 48px; }
+    /* 로그인 칸: 사진 띠 위로 겹쳐 올린 둥근 카드 */
+    #viewLogin { margin-top: -38px; background: #0f1829; border: 1px solid var(--line); border-radius: 20px; padding: 12px 12px 8px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+    #viewLogin h1 { font-size: 1.35rem; margin: 0 0 8px; }
+    #stepMain .pricebar { font-size: .98rem; line-height: 1.45; padding: 7px 10px; margin-bottom: 8px; border-color: #3b4f75; background: rgba(14,165,233,.08); }
+    #stepMain .msg.big { font-size: 1rem; line-height: 1.5; padding: 8px 10px; margin: 0; }
+    #stepMain label { margin: 10px 0 5px; }
+    #stepMain .pinrow { display: flex; align-items: center; gap: 12px; }
+    #stepMain .pinrow input.pin { flex: 0 0 172px; width: 172px; }
+    #stepMain .pinrow label.chk.mini { margin: 0; font-size: 1rem; line-height: 1.4; align-items: center; }
+    #helpBox { background: var(--card); }
+    /* 로그인 뒤(리포트 목록)에는 사진 띠를 낮게 해서 리포트가 바로 보이게 */
+    body:has(#viewList:not([hidden])) .hero-in { padding-bottom: 12px; }
+    body:has(#viewList:not([hidden])) .hero .tagline { display: none; }
+    body:has(#viewList:not([hidden])) .wrap.after-hero { padding-top: 12px; }
+    /* 아래쪽 안내 제목 앞 말발굽 표시(장식) */
+    .hoof { display: inline-block; width: 1.15em; height: 1.15em; vertical-align: -.18em; margin-right: 8px; color: #38bdf8; }
+    #more details[open] { border-color: #3b4f75; }
+    #more details > summary::marker { color: #38bdf8; }
+    @media (min-width: 760px) {
+      .hero { min-height: 340px; }
+      .hero-img { object-position: 70% 45%; }
+      .hero-in { padding: 18px 16px 96px; }
+      .hero .brand { font-size: 2.3rem; }
+      .hero .brand small { font-size: .9rem; }
+      .hero .tagline { font-size: 1.3rem; max-width: 18em; }
+      .wrap.after-hero { padding: 0 16px 48px; }
+      #viewLogin { margin-top: -72px; padding: 24px 28px 14px; }
+      #viewLogin h1 { font-size: 1.6rem; }
+      #stepMain .pricebar { font-size: 1.1rem; }
+      #stepMain .msg.big { font-size: 1.15rem; }
+      #stepMain .pinrow input.pin { flex-basis: 240px; width: 240px; }
+      body:has(#viewList:not([hidden])) .hero { min-height: 0; }
+    }
   </style>
   <script>
     /* ★ 텔레그램 안내 표시 스위치 (2026-11-05 대표 결정으로 꺼 둠). 되살리려면 true — 켜면 '비밀번호를 잊었어요'에 텔레그램 인증번호 방법도 보임 */
@@ -198,11 +248,23 @@
   </script>
 </head>
 <body>
-<div class="wrap" style="padding-bottom:84px">
-  <header class="top">
-    <div class="brand">경마비전 <em>AI</em><small>운영: 이퀴비젼에이아이(주)</small></div>
-    <button class="btn line small" id="btnLogout" hidden style="white-space:nowrap">로그아웃</button>
-  </header>
+<!-- 2026-12-12 맨 위 말 사진 띠: 휴대폰은 768px 자른 사진, 큰 화면은 1280px 사진 (webp 못 읽는 기기는 jpg) -->
+<div class="hero" id="hero">
+  <picture>
+    <source media="(max-width: 759px)" type="image/webp" srcset="/hero-horse-768.webp">
+    <source media="(max-width: 759px)" srcset="/hero-horse-768.jpg">
+    <source type="image/webp" srcset="/hero-horse-1280.webp">
+    <img class="hero-img" src="/hero-horse-1280.jpg" width="1280" height="714" alt="안개 낀 아침 길을 걷는 갈색 경주마" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="hero-in">
+    <header class="top">
+      <div class="brand">경마비전 <em>AI</em><small>운영: 이퀴비젼에이아이(주)</small></div>
+      <button class="btn line small" id="btnLogout" hidden style="white-space:nowrap">로그아웃</button>
+    </header>
+    <p class="tagline">AI가 예시장 영상과 경주 자료로 정리한 경주마 컨디션 리포트</p>
+  </div>
+</div>
+<div class="wrap after-hero" style="padding-bottom:84px">
 
   <!-- 1) 들어오기 · 무료 시작 · 입금 신청 (모두 이 한 화면에서) -->
   <section id="viewLogin" hidden>
@@ -219,8 +281,10 @@
       <label for="inPhone">휴대폰 번호</label>
       <input id="inPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678" maxlength="13">
       <label for="inPin">비밀번호 (숫자 4자리)</label>
-      <input id="inPin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" placeholder="••••" maxlength="4">
-      <label class="chk mini"><input type="checkbox" id="showPin"> 비밀번호 숫자 보이기</label>
+      <div class="pinrow">
+        <input id="inPin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" placeholder="••••" maxlength="4">
+        <label class="chk mini"><input type="checkbox" id="showPin"> 비밀번호 숫자 보이기</label>
+      </div>
       <button class="btn" id="btnGo" style="margin:14px 0 4px">리포트 보기</button>
       <button class="linkbtn" id="lnkForgot" type="button">비밀번호를 잊었어요</button>
     </div>
@@ -418,7 +482,7 @@
 
   <!-- 3) 더 알아보기 (예전 구매 페이지 store.html 에서 옮김) -->
   <div id="more">
-    <h2>더 알아보기</h2>
+    <h2><svg class="hoof" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5C3.6 8 3.6 15 6.6 18.6c2.4 2.9 8.4 2.9 10.8 0C20.4 15 20.4 8 17 3.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><g fill="#0b1220"><circle cx="5.6" cy="9.5" r=".8"/><circle cx="5.9" cy="14" r=".8"/><circle cx="18.4" cy="9.5" r=".8"/><circle cx="18.1" cy="14" r=".8"/></g></svg>더 알아보기</h2>
     <p class="sub">궁금한 제목을 누르면 내용이 펼쳐집니다.</p>
 
     <details id="products"><summary>상품 안내 (가격·이용 기간)</summary><div class="more-body">
