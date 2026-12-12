@@ -213,6 +213,13 @@
     #stepMain .pricebar { font-size: .98rem; line-height: 1.45; padding: 7px 10px; margin-bottom: 8px; border-color: #3b4f75; background: rgba(14,165,233,.08); }
     #stepMain .msg.big { font-size: 1rem; line-height: 1.5; padding: 8px 10px; margin: 0; }
     #stepMain label { margin: 10px 0 5px; }
+    .modetabs { display: flex; gap: 10px; margin: 2px 0 8px; }
+    .modetab { flex: 1 1 0; min-height: 60px; border-radius: 14px; border: 2px solid #334155; background: #111c2e; color: #cbd5e1; font: inherit; font-size: 1.25rem; font-weight: 800; cursor: pointer; padding: 6px 6px; line-height: 1.2; }
+    .modemsg { margin: 0 0 2px; font-size: 1.05rem; line-height: 1.45; color: #cbd5e1; }
+    .modetab small[hidden] { display: none; }
+    .modetab small { display: block; font-size: .95rem; font-weight: 600; margin-top: 2px; color: #94a3b8; }
+    .modetab.on { border-color: #38bdf8; background: #0c4a6e; color: #fff; box-shadow: 0 0 0 3px rgba(56,189,248,.25); }
+    .modetab.on small { color: #bae6fd; }
     #stepMain .pinrow { display: flex; align-items: center; gap: 12px; }
     #stepMain .pinrow input.pin { flex: 0 0 172px; width: 172px; }
     #stepMain .pinrow label.chk.mini { margin: 0; font-size: 1rem; line-height: 1.4; align-items: center; }
@@ -274,18 +281,19 @@
     <div id="stepMain">
       <h1>경마 리포트 보기</h1>
       <p class="pricebar">경주마 컨디션 분석 리포트<br><b>월 15,000원(VAT 포함) · 30일 이용권 · 자동 갱신 없음</b><span class="js-free" hidden><br>처음 오신 분은 <b>30일 무료</b> (1인 1회 · 만 19세 이상 · 자동 결제 없음)</span></p>
-      <div class="msg big">
-        <b>휴대폰 번호</b>와 <b>비밀번호 숫자 4자리</b>를 넣어 주세요.<br>
-        처음 오신 분은 앞으로 쓰실 숫자 4자리를 정해서 넣으시면 됩니다.
+      <div class="modetabs" role="tablist" aria-label="처음인지 가입했는지 고르기">
+        <button type="button" class="modetab" id="modeNew" role="tab">처음 왔어요<small class="js-free" hidden>30일 무료로 시작</small><small class="js-nofree">처음 시작하기</small></button>
+        <button type="button" class="modetab" id="modeMember" role="tab">가입했어요<small>로그인</small></button>
       </div>
+      <p class="modemsg" id="modeMsg"></p>
       <label for="inPhone">휴대폰 번호</label>
       <input id="inPhone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01012345678" maxlength="13">
-      <label for="inPin">비밀번호 (숫자 4자리)</label>
+      <label for="inPin" id="lblPin">비밀번호 (숫자 4자리)</label>
       <div class="pinrow">
         <input id="inPin" class="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password" placeholder="••••" maxlength="4">
         <label class="chk mini"><input type="checkbox" id="showPin"> 비밀번호 숫자 보이기</label>
       </div>
-      <button class="btn" id="btnGo" style="margin:14px 0 4px">리포트 보기</button>
+      <button class="btn" id="btnGo" style="margin:10px 0 4px">리포트 보기</button>
       <button class="linkbtn" id="lnkForgot" type="button">비밀번호를 잊었어요</button>
     </div>
 
@@ -750,7 +758,7 @@
   // 서버 응답(state)에 따라 같은 화면 안에서 다음 단계로
   function onState(j) {
     if (j.state === 'active') {
-      token = j.token || token; me = j.me || me; if (token) store('eq_token', token);
+      token = j.token || token; me = j.me || me; if (token) { store('eq_token', token); store('eq_member', '1'); }
       if (j.orderId) store('eq_order', j.orderId);
       if (j.token) store('eq_bank', j.pending ? JSON.stringify(j.pending) : null);   // 새로 로그인했을 때만 입금 안내를 최신으로 맞춤
       enterList(null);
@@ -801,6 +809,25 @@
   };
   $('inPhone').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('inPin').focus(); });
   $('inPin').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('btnGo').click(); });
+  /* 처음 왔어요 / 가입했어요 (보이는 안내만 다르고, 서버 흐름은 같음) */
+  function setMode(m) {
+    var isNew = m === 'new';
+    $('modeNew').classList.toggle('on', isNew); $('modeMember').classList.toggle('on', !isNew);
+    $('modeNew').setAttribute('aria-selected', isNew ? 'true' : 'false'); $('modeMember').setAttribute('aria-selected', isNew ? 'false' : 'true');
+    var freeOn = !document.querySelector('.js-free').hidden;
+    $('modeMsg').innerHTML = isNew
+      ? '앞으로 쓰실 <b>비밀번호 숫자 4자리</b>를 정해 넣어 주세요.'
+      : '가입하실 때 정한 <b>비밀번호 숫자 4자리</b>를 넣어 주세요.';
+    $('lblPin').textContent = isNew ? '비밀번호 (새로 정할 숫자 4자리)' : '비밀번호 (숫자 4자리)';
+    $('inPin').setAttribute('autocomplete', isNew ? 'new-password' : 'current-password');
+    $('btnGo').textContent = isNew ? (freeOn ? '30일 무료로 시작하기' : '시작하기') : '리포트 보기';
+    $('lnkForgot').hidden = isNew;
+    $('stepMain').dataset.mode = m;
+  }
+  $('modeNew').onclick = function () { loginError(''); setMode('new'); };
+  $('modeMember').onclick = function () { loginError(''); setMode('member'); };
+  setMode(store('eq_member') ? 'member' : 'new');
+  window.evSetMode = function () { setMode($('stepMain').dataset.mode || 'new'); };
   $('lnkForgot').onclick = function () { curPhone = digits($('inPhone').value); openVerify('forgot'); };
 
   /* 1-2) 처음: 30일 무료 */
@@ -1359,7 +1386,7 @@ var STORE_CONFIG = {
   /* 30일 무료 문구: 설정과 서버가 모두 켜져 있을 때만 */
   if (C.freeEnabled) {
     fetch(API + '/free/status').then(function (r) { return r.json(); }).then(function (j) {
-      if (j && j.enabled) Array.prototype.forEach.call(document.querySelectorAll('.js-free'), function (e) { e.hidden = false; });
+      if (j && j.enabled) { Array.prototype.forEach.call(document.querySelectorAll('.js-free'), function (e) { e.hidden = false; }); Array.prototype.forEach.call(document.querySelectorAll('.js-nofree'), function (e) { e.hidden = true; }); if (window.evSetMode) window.evSetMode(); }
     }).catch(function () {});
   }
 
